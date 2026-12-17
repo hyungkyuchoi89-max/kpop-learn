@@ -480,21 +480,17 @@ footer .fine{font-size:11.5px; color:#767b90; line-height:1.6; max-width:620px; 
     var p = iso.split('-');
     return Date.UTC(+p[0], +p[1]-1, +p[2]) / 864e5;
   }
-  function kstNow(){
-    var n = new Date();
-    return new Date(n.getTime() + (KST + n.getTimezoneOffset()) * 60000);
+  var KST_FMT = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'});
+  var KST_TIME = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Seoul', hour:'numeric', minute:'2-digit', hour12:true});
+  function kstDayNum(dateObj){
+    var p = KST_FMT.format(dateObj).split('-');
+    return Date.UTC(+p[0], +p[1]-1, +p[2]) / 864e5;
   }
   function todayNum(){
-    var k = kstNow();
-    return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()) / 864e5;
+    return kstDayNum(new Date());
   }
   function kstHourMin(iso){
-    var t = new Date(iso);
-    var k = new Date(t.getTime() + (KST + t.getTimezoneOffset()) * 60000);
-    var h = k.getUTCHours(), m = k.getUTCMinutes();
-    var ap = h < 12 ? 'AM' : 'PM';
-    var h12 = h % 12; if(h12 === 0) h12 = 12;
-    return h12 + (m ? ':' + ('0'+m).slice(-2) : '') + ' ' + ap + ' KST';
+    return KST_TIME.format(new Date(iso)).replace(/\s?([AP])M/i, function(m, p){ return ' ' + p.toUpperCase() + 'M'; }) + ' KST';
   }
   function showToast(msg){
     toast.textContent = msg; toast.classList.add('on');
@@ -549,14 +545,13 @@ footer .fine{font-size:11.5px; color:#767b90; line-height:1.6; max-width:620px; 
       var open = new Date(card.dataset.saleOpens).getTime();
       var diff = open - Date.now();
       if(diff > 0){
-        var hours = diff / 36e5;
-        if(hours <= 12){
+        var daysLeft = kstDayNum(new Date(open)) - today;
+        if(daysLeft <= 0){
           sale.classList.add('hot');
           sale.innerHTML = '⚡ <b>OPENS TODAY · ' + kstHourMin(card.dataset.saleOpens) + '</b><br>' + sale.innerHTML.replace(/^🎫\s*/,'');
-        } else if(hours <= 24 * 8){
+        } else if(daysLeft <= 8){
           sale.classList.add('hot');
-          var days = Math.ceil(hours / 24);
-          sale.innerHTML = '⚡ <b>OPENS IN ' + days + ' DAY' + (days > 1 ? 'S' : '') + '</b><br>' + sale.innerHTML.replace(/^🎫\s*/,'');
+          sale.innerHTML = '⚡ <b>OPENS IN ' + daysLeft + ' DAY' + (daysLeft > 1 ? 'S' : '') + '</b><br>' + sale.innerHTML.replace(/^🎫\s*/,'');
         }
       }
     }
