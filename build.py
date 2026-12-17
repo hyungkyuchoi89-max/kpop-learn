@@ -74,6 +74,11 @@ def card(c, featured_order=None):
         flag = '<span class="pill flag free">FREE</span>'
     price = f'<p class="price">{esc(c["price"])}</p>' if c.get("price") else ""
     note = f'<p class="note">{esc(c["note"])}</p>' if c.get("note") else ""
+    domestic = ""
+    if c.get("ticketDomesticUrl"):
+        domestic = (f'<a class="btn ghost kr" href="{c["ticketDomesticUrl"]}" target="_blank" rel="noopener"'
+                    f' data-ticket-kr>🇰🇷 {esc(c.get("ticketVendorDomestic", "Domestic ticketing"))}</a>')
+    primary_label = "🎫 Official tickets — Global" if c.get("ticketDomesticUrl") else "🎫 Official tickets"
     return f'''
       <article class="card" id="{c["id"]}" data-id="{c["id"]}"
         data-start="{c["start"]}" data-end="{c["end"]}"
@@ -99,8 +104,9 @@ def card(c, featured_order=None):
           <p class="sale">🎫 {esc(c["saleNote"])} · {esc(c.get("ticketVendor", "official"))}</p>
           <div class="actions">
             <a class="btn primary" href="{c["ticketUrl"]}" target="_blank" rel="noopener"
-               data-ticket>🎫 Official tickets</a>
-            <a class="btn ghost" href="{CHANNEL}" target="_blank" rel="noopener"
+               data-ticket>{primary_label}</a>
+            {domestic}
+            <a class="btn ghost lesson" href="{CHANNEL}" target="_blank" rel="noopener"
                data-lesson>🎵 {esc(artist_lesson_label(c))}</a>
           </div>
           {note}
@@ -342,6 +348,8 @@ img{display:block}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.ghost{background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.16); color:#e9ebf6}
 .btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.ghost.kr{font-size:12.5px; color:#c9f7e8; border-color:rgba(52,211,153,.35); background:rgba(52,211,153,.08)}
+.btn.ghost.kr:hover{background:rgba(52,211,153,.15)}
 .btn[aria-disabled="true"]{opacity:.4; pointer-events:none}
 .note{margin:10px 0 0; font-size:11.5px; color:#7f849b; line-height:1.45}
 
@@ -511,6 +519,8 @@ footer .fine{font-size:11.5px; color:#767b90; line-height:1.6; max-width:620px; 
       pill.textContent = 'CONCERT ENDED';
       pill.className = 'pill status ended';
       if(ticket){ ticket.setAttribute('aria-disabled','true'); ticket.textContent = '🎫 Concert ended'; }
+      var tkKr = card.querySelector('[data-ticket-kr]');
+      if(tkKr){ tkKr.setAttribute('aria-disabled','true'); tkKr.textContent = '🇰🇷 Ticketing closed'; }
       endedGrid.appendChild(card);
       return;
     }

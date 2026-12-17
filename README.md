@@ -21,6 +21,6 @@ Past shows do not need deleting: the page marks anything whose `end` date has pa
 
 ## Deep links
 
-`#day6`, `#kyuhyun`, `#seventeen`/`#jxj`, `#ive`, `#txt`, `#straykids`/`#skz`, `#ateez`,
+`#day6`, `#kyuhyun`, `#jeonghan-joshua`/`#seventeen`/`#jxj`, `#ive`, `#txt`, `#straykids`/`#skz`, `#ateez`,
 `#plave`, `#nctwish`, `#taeyeon`, `#iu`, `#bts`, `#aespa`, `#gda`, `#kbs` —
 each scrolls to that card and highlights it. Aliases live in `data/concerts.json`.
