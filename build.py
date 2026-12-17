@@ -252,7 +252,7 @@ img{display:block}
 .top-cta:active{transform:scale(.97)}
 
 /* hero */
-.hero{padding:26px 16px 6px}
+.hero{padding:26px 16px 6px; max-width:1240px; margin:0 auto}
 .eyebrow{
   display:inline-flex; align-items:center; gap:6px; margin:0 0 12px; font-size:11px; font-weight:800;
   letter-spacing:.18em; text-transform:uppercase; color:#c4b5fd;
@@ -267,7 +267,7 @@ img{display:block}
   border:1px solid var(--line); padding:6px 10px; border-radius:999px;
 }
 .hero .stats b{color:#fff}
-.hero-actions{display:flex; gap:10px; margin:18px 0 4px; flex-wrap:wrap}
+.hero-actions{display:flex; gap:10px; margin:18px 0 4px; flex-wrap:wrap; max-width:620px}
 .hero-actions a{
   text-decoration:none; font-weight:800; font-size:14px; padding:12px 16px; border-radius:12px; text-align:center;
 }
@@ -275,7 +275,7 @@ img{display:block}
 .hero-actions .g{flex:1 1 160px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); color:#e8eaf6}
 
 /* how it works */
-.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:18px 16px 4px; max-width:760px}
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:18px 16px 4px; max-width:1240px; margin:0 auto}
 .step{background:rgba(255,255,255,.035); border:1px solid var(--line); border-radius:14px; padding:10px}
 .step b{display:block; font-size:12px; color:#fff; margin-bottom:2px}
 .step span{font-size:11.5px; color:#9aa0b8; line-height:1.35; display:block}
@@ -305,7 +305,7 @@ img{display:block}
 /* grid */
 .grid{display:grid; grid-template-columns:1fr; gap:16px; padding:16px 12px}
 @media(min-width:620px){.grid{grid-template-columns:repeat(2,1fr); gap:18px; padding:20px 16px}}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr); gap:20px; padding:22px 20px; max-width:1240px; margin:0 auto}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr); gap:20px; padding:22px 20px; max-width:1240px; margin:0 auto} .hero{padding:40px 20px 8px} .hero h1{max-width:16ch}}
 
 .card{
   position:relative; border-radius:20px; overflow:hidden; scroll-margin-top:118px;
