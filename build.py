@@ -439,7 +439,7 @@ footer .fine{font-size:11.5px; color:#767b90; line-height:1.6; max-width:620px; 
   <p class="empty" id="empty">No show matches that yet — try another artist, or comment <b>[TICKET]</b> on Instagram and we'll add it.</p>
 
   <details class="ended-wrap" id="endedWrap" hidden>
-    <summary><span>Past shows — <span id="endedCount">0</span></span><span>Show</span></summary>
+    <summary><span>Past shows <span id="endedCount">0</span></span><span aria-hidden="true">▾</span></summary>
     <section class="grid" id="endedGrid"></section>
   </details>
 </main>
@@ -522,7 +522,10 @@ footer .fine{font-size:11.5px; color:#767b90; line-height:1.6; max-width:620px; 
     }
 
     var dToStart = s - today;
-    if(dToStart === 0){
+    if(dToStart < 0){
+      pill.textContent = 'HAPPENING NOW';
+      pill.className = 'pill status today';
+    } else if(dToStart === 0){
       pill.textContent = '🔥 TODAY';
       pill.className = 'pill status today';
     } else if(dToStart === 1){
@@ -560,7 +563,7 @@ footer .fine{font-size:11.5px; color:#767b90; line-height:1.6; max-width:620px; 
   var ended = cards.filter(function(c){ return c.classList.contains('ended'); });
   if(ended.length){
     endedWrap.hidden = false;
-    endedCount.textContent = ended.length;
+    endedCount.textContent = '(' + ended.length + ')';
   }
 
   // ---- filtering
