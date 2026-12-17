@@ -106,7 +106,8 @@
         "playverse",
         "kbssongfestival"
       ],
-      "note": "28 teams incl. KIM JAEJOONG · Jay Park · CL · MAMAMOO · TXT · NMIXX"
+      "note": "28 teams incl. KIM JAEJOONG · Jay Park · CL · MAMAMOO · TXT · NMIXX",
+      "festival": true
     },
     {
       "id": "txt",
@@ -174,7 +175,8 @@
         "goldendisc",
         "goldendiscawards",
         "hanoi"
-      ]
+      ],
+      "festival": true
     },
     {
       "id": "nctwish",

@@ -60,6 +60,10 @@ def esc(s):
 
 def artist_lesson_label(c):
     name = c["artist"]
+    if c.get("festival"):
+        return "Learn Korean with K-Pop lyrics"
+    if name.endswith("S"):
+        return f"Learn Korean with {name}' lyrics"
     return f"Learn Korean with {name}'s lyrics"
 
 
