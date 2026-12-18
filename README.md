@@ -3,7 +3,7 @@
 One mobile-first page that collects this season's K-pop shows — official ticket links,
 date/venue/price facts, and a "Learn Korean with [artist]'s lyrics" button under every card.
 
-Live: https://hyungkyuchoi89-max.github.io/kpop-learn/
+Live: https://kpop-norae.github.io/
 
 - `data/concerts.json` — the only file to edit when the line-up changes
 - `img/<id>.webp` (720×960) and `img/<id>-sm.webp` (360×480) — card posters, 3:4

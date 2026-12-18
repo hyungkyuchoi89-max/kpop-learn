@@ -14,7 +14,7 @@ import datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data", "concerts.json")
 
-SITE_URL = "https://hyungkyuchoi89-max.github.io/kpop-learn/"
+SITE_URL = "https://kpop-norae.github.io/"
 CHANNEL = "https://www.youtube.com/@kvoca_global_official?sub_confirmation=1"
 CHANNEL_PLAIN = "https://www.youtube.com/@kvoca_global_official"
 IG_GLOBAL = "https://www.instagram.com/kvoca_global_official/"
